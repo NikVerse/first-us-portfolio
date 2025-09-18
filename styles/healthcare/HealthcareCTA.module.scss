@@ -1,0 +1,418 @@
+// Healthcare CTA Section
+.ctaSection {
+  position: relative;
+  padding: 4rem 0;
+  background: linear-gradient(135deg, #0a0a0a 0%, #020204 50%, #03050a 100%);
+  overflow: hidden;
+}
+
+// Background Elements
+.backgroundElements {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.medicalGrid {
+  position: absolute;
+  top: 15%;
+  left: 8%;
+  width: 150px;
+  height: 150px;
+  background-image: linear-gradient(
+      rgba(0, 168, 204, 0.15) 1px,
+      transparent 1px
+    ),
+    linear-gradient(90deg, rgba(0, 168, 204, 0.15) 1px, transparent 1px);
+  background-size: 15px 15px;
+  border-radius: 10px;
+  opacity: 0.3;
+  filter: blur(0.5px);
+}
+
+.healthOrb1 {
+  position: absolute;
+  top: 20%;
+  right: 15%;
+  width: 80px;
+  height: 80px;
+  background: radial-gradient(
+    circle,
+    rgba(0, 168, 204, 0.2) 0%,
+    rgba(0, 168, 204, 0.08) 50%,
+    transparent 100%
+  );
+  border-radius: 50%;
+  filter: blur(1px);
+}
+
+.healthOrb2 {
+  position: absolute;
+  bottom: 25%;
+  left: 12%;
+  width: 60px;
+  height: 60px;
+  background: radial-gradient(
+    circle,
+    rgba(0, 168, 204, 0.18) 0%,
+    rgba(0, 168, 204, 0.06) 50%,
+    transparent 100%
+  );
+  border-radius: 50%;
+  filter: blur(1px);
+}
+
+.healthOrb3 {
+  position: absolute;
+  bottom: 15%;
+  right: 20%;
+  width: 70px;
+  height: 70px;
+  background: radial-gradient(
+    circle,
+    rgba(0, 168, 204, 0.15) 0%,
+    rgba(0, 168, 204, 0.05) 50%,
+    transparent 100%
+  );
+  border-radius: 50%;
+  filter: blur(1px);
+}
+
+.heartbeatLines {
+  position: absolute;
+  top: 50%;
+  left: 5%;
+  width: 100px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(0, 168, 204, 0.4) 20%,
+    rgba(0, 168, 204, 0.6) 50%,
+    rgba(0, 168, 204, 0.4) 80%,
+    transparent 100%
+  );
+  opacity: 0.5;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 20%;
+    width: 60%;
+    height: 3px;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(0, 168, 204, 0.3) 25%,
+      rgba(0, 168, 204, 0.4) 50%,
+      rgba(0, 168, 204, 0.3) 75%,
+      transparent 100%
+    );
+    clip-path: polygon(
+      0% 50%,
+      10% 0%,
+      20% 100%,
+      30% 0%,
+      40% 100%,
+      50% 50%,
+      60% 0%,
+      70% 100%,
+      80% 0%,
+      90% 100%,
+      100% 50%
+    );
+  }
+}
+
+.dnaPattern {
+  position: absolute;
+  top: 30%;
+  right: 8%;
+  width: 2px;
+  height: 80px;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(0, 168, 204, 0.3) 25%,
+    rgba(0, 168, 204, 0.4) 50%,
+    rgba(0, 168, 204, 0.3) 75%,
+    transparent 100%
+  );
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    width: 2px;
+    height: 100%;
+    background: inherit;
+  }
+
+  &::before {
+    left: -6px;
+    transform: rotate(15deg);
+  }
+
+  &::after {
+    right: -6px;
+    transform: rotate(-15deg);
+  }
+}
+
+// Container
+.container {
+  position: relative;
+  max-width: 90vw;
+  margin: 0 auto;
+  padding: 0 2rem;
+  width: 100%;
+  z-index: 2;
+}
+
+// CTA Content
+.ctaContent {
+  text-align: center;
+  max-width: 90vw;
+  margin: 0 auto;
+  position: relative;
+  z-index: 3;
+}
+
+.ctaTitle {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 1rem 0;
+  line-height: 1.2;
+  font-family: "clash", sans-serif;
+}
+
+.gradientText {
+  background: linear-gradient(135deg, #00a8cc 0%, #0077be 50%, #004d7a 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.ctaDescription {
+  font-size: 1.15rem;
+  color: rgba(255, 255, 255, 0.8);
+  margin: 0 0 2rem 0;
+  line-height: 1.6;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: 2rem;
+  font-family: "manrope", sans-serif;
+}
+
+// CTA Buttons
+.ctaButtons {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.primaryButton {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: linear-gradient(135deg, #00a8cc, #0077be, #004d7a);
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 0.75rem 1.75rem;
+  border-radius: 50px;
+  text-decoration: none;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 2px solid transparent;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 30px rgba(0, 168, 204, 0.2),
+    0 0 0 1px rgba(255, 255, 255, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  overflow: hidden;
+  font-family: "satoshi", sans-serif;
+}
+
+.secondaryButton {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: transparent;
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 0.75rem 1.75rem;
+  border-radius: 50px;
+  text-decoration: none;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 2px solid rgba(0, 168, 204, 0.3);
+  backdrop-filter: blur(10px);
+  font-family: "satoshi", sans-serif;
+}
+
+.primaryButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 15px 40px rgba(0, 168, 204, 0.3);
+  background: linear-gradient(135deg, #00a8cc, #0088bb, #0077be);
+}
+
+.secondaryButton:hover {
+  transform: translateY(-2px);
+  border-color: rgba(0, 168, 204, 0.6);
+  background: rgba(0, 168, 204, 0.1);
+  box-shadow: 0 10px 30px rgba(0, 168, 204, 0.2);
+}
+
+.buttonText {
+  position: relative;
+  z-index: 2;
+}
+
+.buttonIcon {
+  width: 20px;
+  height: 20px;
+  transition: transform 0.3s ease;
+}
+
+.primaryButton:hover .buttonIcon,
+.secondaryButton:hover .buttonIcon {
+  transform: translateX(4px);
+}
+
+.buttonGlow {
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  transition: left 0.5s ease;
+}
+
+.primaryButton:hover .buttonGlow {
+  left: 100%;
+}
+
+// Trust Indicators
+.trustIndicators {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-top: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.trustItem {
+  text-align: center;
+}
+
+.trustNumber {
+  display: block;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #00a8cc;
+  font-family: "clash", sans-serif;
+}
+
+.trustLabel {
+  display: block;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.7);
+  margin-top: 0.25rem;
+  font-family: "manrope", sans-serif;
+}
+
+// Animations
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+// Responsive Design
+@media (max-width: 968px) {
+  .ctaSection {
+    padding: 3rem 0;
+  }
+
+  .container {
+    padding: 0 1rem;
+  }
+
+  .ctaTitle {
+    font-size: 1.75rem;
+  }
+
+  .ctaDescription {
+    font-size: 0.95rem;
+    margin-bottom: 2rem;
+  }
+
+  .ctaButtons {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .primaryButton,
+  .secondaryButton {
+    width: 100%;
+    max-width: 280px;
+    justify-content: center;
+  }
+
+  .trustIndicators {
+    gap: 1.5rem;
+  }
+
+  .medicalGrid,
+  .healthOrb1,
+  .healthOrb2 {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .ctaSection {
+    padding: 2.5rem 0;
+  }
+
+  .ctaTitle {
+    font-size: 1.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .ctaDescription {
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .trustIndicators {
+    gap: 1.25rem;
+  }
+
+  .trustNumber {
+    font-size: 1.1rem;
+  }
+
+  .trustLabel {
+    font-size: 0.75rem;
+  }
+}
