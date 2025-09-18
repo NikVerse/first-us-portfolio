@@ -1,0 +1,203 @@
+.servicesSection {
+  padding: 80px 0;
+  background: linear-gradient(135deg, #030303 0%, #020204 50%, #03050a 100%);
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  position: relative;
+  z-index: 2;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 60px;
+
+  h2 {
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 20px;
+    font-family: var(--font-satoshi), "satoshi", sans-serif;
+  }
+}
+
+.subtitle {
+  font-size: 1.2rem;
+  color: var(--parawhite);
+  font-family: var(--font-manrope), "manrope", sans-serif;
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+.servicesGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 30px;
+  margin-top: 40px;
+}
+
+.card {
+  position: relative;
+  width: 100%;
+  height: 300px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  perspective: 1000px;
+  border: 1px solid rgb(0, 77, 122,0.5);
+  transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  backdrop-filter: blur(10px);
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(
+      135deg,
+      rgba(0, 55, 255, 0.1) 0%,
+      transparent 50%
+    );
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  &:hover {
+    transform: scale(1.05) translateY(-10px);
+    border-color: rgb(0, 77, 122);
+    box-shadow: 0 15px 25px rgb(0, 77, 122,0.5);
+
+    &::before {
+      opacity: 1;
+    }
+  }
+}
+
+.cardIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.cardContent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  padding: 30px;
+  box-sizing: border-box;
+  background: rgba(0, 0, 0, 0.9);
+  backdrop-filter: blur(20px);
+  transform: rotateX(-90deg);
+  transform-origin: bottom;
+  transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-radius: 15px;
+}
+
+.card:hover .cardContent {
+  transform: rotateX(0deg);
+}
+
+.card:hover .cardIcon svg {
+  scale: 0;
+  opacity: 0;
+}
+
+.cardTitle {
+  margin: 0 0 15px 0;
+  font-size: 1.5rem;
+  color: rgb(0, 162, 255);
+  text-align: center;
+  font-weight: 700;
+  font-family: var(--font-satoshi), "satoshi", sans-serif;
+  line-height: 1.2;
+}
+
+.cardDescription {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--parawhite);
+  line-height: 1.5;
+  font-family: var(--font-manrope), "manrope", sans-serif;
+}
+
+.cardBelowTitle{
+  p{
+    text-align: center;
+    font-size: 1.25rem;
+    font-weight: 600;
+    padding: 1rem;
+  }
+}
+
+// Responsive Design
+@media (max-width: 768px) {
+  .servicesSection {
+    padding: 60px 0;
+  }
+
+  .title {
+    font-size: 2.2rem;
+  }
+
+  .subtitle {
+    font-size: 1rem;
+  }
+
+  .servicesGrid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .card {
+    height: 220px;
+  }
+
+  .cardContent {
+    padding: 20px;
+  }
+
+  .cardTitle {
+    font-size: 1.3rem;
+  }
+
+  .cardDescription {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 0 15px;
+  }
+
+  .title {
+    font-size: 1.8rem;
+  }
+
+  .card {
+    height: 200px;
+  }
+
+  .cardIcon svg {
+    width: 50px;
+    height: 50px;
+  }
+}

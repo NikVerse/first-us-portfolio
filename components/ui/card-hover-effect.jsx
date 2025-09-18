@@ -1,8 +1,11 @@
-import { cn } from "@/lib/utils";
 import { AnimatePresence, motion } from "framer-motion";
 import styles from '@/styles/landingpage/Services.module.scss'
-
 import { useState } from "react";
+
+// Simple className utility function to replace cn
+function classNames(...classes) {
+  return classes.filter(Boolean).join(' ');
+}
 
 export const HoverEffect = ({
   items,
@@ -12,7 +15,7 @@ export const HoverEffect = ({
 
   return (
     <div
-      className={cn("grid grid-cols-1 md:grid-cols-2  lg:grid-cols-3  py-10", className)}>
+      className={classNames("grid grid-cols-1 md:grid-cols-2  lg:grid-cols-3  py-10", className)}>
       {items.map((item, idx) => (
         <a
           href={item?.link}
@@ -53,7 +56,7 @@ export const Card = ({
 }) => {
   return (
     <div
-      className={cn(
+      className={classNames(
         "rounded-2xl h-full w-full p-1 overflow-hidden bg-black border border-transparent dark:border-white/[0.2] group-hover:border-slate-700 relative z-20",
         className
       )}>
@@ -69,7 +72,7 @@ export const CardIcon = ({
   children
 }) => {
   return (
-    <div className={cn("flex items-center justify-center mb-4", className)}>
+    <div className={classNames("flex items-center justify-center mb-4", className)}>
       {children}
     </div>
   );
@@ -79,7 +82,7 @@ export const CardTitle = ({
   children
 }) => {
   return (
-    <h4 className={cn("text-zinc-100 font-bold tracking-wide mt-1", className)}>
+    <h4 className={classNames("text-zinc-100 font-bold tracking-wide mt-1", className)}>
       {children}
     </h4>
   );
@@ -90,7 +93,7 @@ export const CardDescription = ({
 }) => {
   return (
     <p
-      className={cn("mt-3 text-zinc-400 tracking-wide leading-relaxed text-sm", className)}>
+      className={classNames("mt-3 text-zinc-400 tracking-wide leading-relaxed text-sm", className)}>
       {children}
     </p>
   );

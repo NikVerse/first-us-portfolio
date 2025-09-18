@@ -1,11 +1,15 @@
 import { ArrowRightIcon } from "@radix-ui/react-icons";
-import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+
+// Simple className utility function to replace cn
+function classNames(...classes) {
+  return classes.filter(Boolean).join(' ');
+}
 
 const BentoGrid = ({ children, className }) => {
   return (
     <div
-      className={cn(
+      className={classNames(
         "grid w-full auto-rows-[22rem] grid-cols-3 gap-4 gridContainer",
         className
       )}
@@ -26,7 +30,7 @@ const BentoCard = ({
 }) => (
   <div
     key={name}
-    className={cn(
+    className={classNames(
       "bentoCard group relative col-span-3 flex flex-col justify-between overflow-hidden rounded-xl",
       "border border-cyan-500/20 hover:border-cyan-400/40",
       "transform-gpu transition-all duration-300",

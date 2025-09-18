@@ -2,7 +2,10 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 
-import { cn } from "@/lib/utils";
+// Simple className utility function to replace cn
+function classNames(...classes) {
+  return classes.filter(Boolean).join(' ');
+}
 
 const TextRevealByWord = ({
   text,
@@ -16,7 +19,7 @@ const TextRevealByWord = ({
   const words = text.split(" ");
 
   return (
-    <div ref={targetRef} className={cn("relative z-0 h-[200vh]", className)}>
+    <div ref={targetRef} className={classNames("relative z-0 h-[200vh]", className)}>
       <div
         className={
           "sticky top-0 mx-auto flex h-[50%] max-w-4xl items-center bg-transparent px-[1rem] py-[5rem]"

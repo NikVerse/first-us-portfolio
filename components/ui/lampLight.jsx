@@ -1,7 +1,11 @@
 "use client";
 import React from "react";
 import { motion } from "motion/react";
-import { cn } from "/lib/utils";
+
+// Simple className utility function to replace cn
+function classNames(...classes) {
+  return classes.filter(Boolean).join(' ');
+}
 
 export const LampContainer = ({
   children,
@@ -9,7 +13,7 @@ export const LampContainer = ({
 }) => {
   return (
     <div
-      className={cn(
+      className={classNames(
         "relative flex min-h-screen flex-col items-center justify-center overflow-hidden lampBg w-full rounded-md z-0",
         className
       )}

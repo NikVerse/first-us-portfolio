@@ -2,8 +2,12 @@
 import React, { useEffect, useId, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { useRef } from "react";
-import { cn } from "@/lib/utils";
 import { SparklesCore } from "@/components/ui/sparkles";
+
+// Simple className utility function to replace cn
+function classNames(...classes) {
+  return classes.filter(Boolean).join(' ');
+}
 
 export const Cover = ({
   children,
@@ -121,7 +125,7 @@ export const Cover = ({
             duration: 0.2,
           },
         }}
-        className={cn(
+        className={classNames(
           "dark:text-white inline-block text-neutral-900 relative z-20 group-hover/cover:text-white transition duration-200",
           className
         )}>
@@ -152,7 +156,7 @@ export const Beam = ({
       viewBox={`0 0 ${width ?? "600"} 1`}
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className={cn("absolute inset-x-0 w-full", className)}
+      className={classNames("absolute inset-x-0 w-full", className)}
       {...svgProps}>
       <motion.path d={`M0 0.5H${width ?? "600"}`} stroke={`url(#svgGradient-${id})`} />
       <defs>
@@ -194,7 +198,7 @@ export const CircleIcon = ({
 }) => {
   return (
     <div
-      className={cn(
+      className={classNames(
         `pointer-events-none animate-pulse group-hover/cover:hidden group-hover/cover:opacity-100 group h-2 w-2 rounded-full bg-neutral-600 dark:bg-white opacity-20 group-hover/cover:bg-white`,
         className
       )}></div>

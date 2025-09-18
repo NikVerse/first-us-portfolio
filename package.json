@@ -4,6 +4,9 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "dev:hmr": "node dev-hmr.js",
+    "dev:turbo": "next dev --turbo",
+    "dev:fast": "node dev-fast.js",
     "build": "next build",
     "start": "next start",
     "lint": "next lint"
@@ -35,9 +38,9 @@
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-icons": "^5.5.0",
-    "sass": "^1.86.0",
     "scss": "^0.2.4",
     "tailwind-merge": "^3.0.2",
+    "three": "^0.180.0",
     "tw-animate-css": "^1.2.4",
     "web-vitals": "^5.0.3"
   },
@@ -46,6 +49,9 @@
     "@tailwindcss/postcss": "^4",
     "eslint": "^9",
     "eslint-config-next": "15.2.3",
+    "kill-port": "^2.0.1",
+    "sass": "^1.92.1",
+    "sass-loader": "^16.0.5",
     "tailwindcss": "^4"
   }
 }

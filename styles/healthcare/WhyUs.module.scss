@@ -1,0 +1,62 @@
+.mainContainer {
+  background: linear-gradient(135deg, #030303 0%, #020204 50%, #03050a 100%);
+  padding:1rem 2rem;
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+
+  span {
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+
+  .container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3rem;
+  }
+
+  .titleContainer {
+    display: flex;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 1rem;
+    width: 60%;
+
+    h2{
+      font-size: 2.5rem;
+      font-weight: 800;
+      padding-left: 1rem;
+    }
+
+    p{
+      text-align: start;
+      font-size: 1.05rem;
+      word-spacing: 0.1rem;
+    }
+  }
+
+  .infoContainer{
+    padding: 1rem 5rem;
+  }
+
+}
+
+// Responsive Design
+@media (max-width: 768px) {
+  .mainContainer {
+    padding: 2rem 1rem;
+    min-height: 60vh;
+  }
+}
+
+@media (max-width: 480px) {
+  .mainContainer {
+    padding: 1.5rem 0.5rem;
+    min-height: 50vh;
+  }
+}

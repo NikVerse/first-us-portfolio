@@ -1,38 +1,13 @@
-import { cn } from "@/lib/utils";
-import {
-  IconUsers,
-  IconCode,
-  IconShield,
-  IconTrendingUp,
-} from "@tabler/icons-react";
+
 import styles from "@/styles/landingpage/InfoGrid.module.scss";
 
-export function FeaturesSectionWithHoverEffects() {
-  const features = [
-    {
-      title: "Build Your Tech Team",
-      description:
-        "Access top IT talent with flexible staffing solutions tailored to your business goals.",
-      icon: <IconUsers />,
-    },
-    {
-      title: "Develop Your Software",
-      description:
-        "Custom software and app development that drives efficiency and innovation.",
-      icon: <IconCode />,
-    },
-    {
-      title: "Secure Your Infrastructure",
-      description:
-        "End-to-end IT support, cloud services, and cybersecurity to protect and scale your business.",
-      icon: <IconShield />,
-    },
-    {
-      title: "Transform Your Business",
-      description: "Strategic IT consulting and digital transformation services that future-proof your operations.",
-      icon: <IconTrendingUp />,
-    },
-  ];
+// Simple className utility function to replace cn
+function classNames(...classes) {
+  return classes.filter(Boolean).join(' ');
+}
+
+export function FeaturesSectionWithHoverEffects({features}) {
+  
   return (
     <div className={`grid grid-cols-2 relative z-10 py-10 max-w-6xl mx-auto ${styles.infoContainer}`}>
       {features.map((feature, index) => (
@@ -50,7 +25,7 @@ const Feature = ({
 }) => {
   return (
     <div
-      className={cn(
+      className={classNames(
         "flex flex-col  p-10 relative group/feature",
         // Plus-shaped border: right border for left column (index 0, 2)
         (index === 0 || index === 2) && "border-r border-neutral-300 dark:border-neutral-700",

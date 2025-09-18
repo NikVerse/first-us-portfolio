@@ -4,6 +4,9 @@ const nextConfig = {
     compress: true,
     poweredByHeader: false,
 
+    // Enable HMR and fast refresh
+    reactStrictMode: true,
+
     // Experimental features for better performance
     experimental: {
       optimizePackageImports: [
@@ -15,56 +18,67 @@ const nextConfig = {
         '@radix-ui/react-dialog',
         '@radix-ui/react-slot'
       ],
+      // Turbopack handles SCSS natively, no need for custom rules
     },
 
-    webpack: (config, { dev, isServer }) => {
-      // SVG handling
-      config.module.rules.push({
-        test: /\.svg$/,
-        use: ["@svgr/webpack"],
-      });
+    // Remove webpack config when using Turbopack to avoid conflicts
+    // webpack: (config, { dev, isServer }) => {
+    //   // SVG handling
+    //   config.module.rules.push({
+    //     test: /\.svg$/,
+    //     use: ["@svgr/webpack"],
+    //   });
 
-      // Production optimizations
-      if (!dev && !isServer) {
-        config.optimization.splitChunks = {
-          chunks: 'all',
-          minSize: 20000,
-          maxSize: 244000,
-          cacheGroups: {
-            vendor: {
-              test: /[\\/]node_modules[\\/]/,
-              name: 'vendors',
-              chunks: 'all',
-              priority: 10,
-            },
-            animations: {
-              test: /[\\/]node_modules[\\/](framer-motion|gsap|lenis)[\\/]/,
-              name: 'animations',
-              chunks: 'all',
-              priority: 20,
-            },
-            ui: {
-              test: /[\\/]node_modules[\\/](@radix-ui|@tabler|lucide-react)[\\/]/,
-              name: 'ui',
-              chunks: 'all',
-              priority: 15,
-            },
-            particles: {
-              test: /[\\/]node_modules[\\/](@tsparticles|@splinetool|lottie)[\\/]/,
-              name: 'particles',
-              chunks: 'all',
-              priority: 5,
-            },
-          },
-        };
+    //   // Enable HMR in development
+    //   if (dev && !isServer) {
+    //     config.watchOptions = {
+    //       poll: 1000,
+    //       aggregateTimeout: 300,
+    //       ignored: /node_modules/,
+    //     };
+    //   }
 
-        // Tree shaking optimizations
-        config.optimization.usedExports = true;
-        config.optimization.sideEffects = false;
-      }
+    //   // Production optimizations
+    //   if (!dev && !isServer) {
+    //     config.optimization.splitChunks = {
+    //       chunks: 'all',
+    //       minSize: 20000,
+    //       maxSize: 244000,
+    //       cacheGroups: {
+    //         vendor: {
+    //           test: /[\\/]node_modules[\\/]/,
+    //           name: 'vendors',
+    //           chunks: 'all',
+    //           priority: 10,
+    //         },
+    //         animations: {
+    //           test: /[\\/]node_modules[\\/](framer-motion|gsap|lenis)[\\/]/,
+    //           name: 'animations',
+    //           chunks: 'all',
+    //           priority: 20,
+    //         },
+    //         ui: {
+    //           test: /[\\/]node_modules[\\/](@radix-ui|@tabler|lucide-react)[\\/]/,
+    //           name: 'ui',
+    //           chunks: 'all',
+    //           priority: 15,
+    //         },
+    //         particles: {
+    //           test: /[\\/]node_modules[\\/](@tsparticles|@splinetool|lottie)[\\/]/,
+    //           name: 'particles',
+    //           chunks: 'all',
+    //           priority: 5,
+    //         },
+    //       },
+    //     };
 
-      return config;
-    },
+    //     // Tree shaking optimizations
+    //     config.optimization.usedExports = true;
+    //     config.optimization.sideEffects = false;
+    //   }
+
+    //   return config;
+    // },
 
     images: {
       remotePatterns: [

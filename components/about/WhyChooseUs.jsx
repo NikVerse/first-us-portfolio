@@ -119,7 +119,7 @@ const WhyChooseUs = () => {
         <div className={styles.cardsGrid}>
           {trustFeatures.map((item, index) => (
             <div
-              key={item.id}
+              key={index}
               className={styles.card}
               ref={(el) => (cardsRef.current[index] = el)}
             >

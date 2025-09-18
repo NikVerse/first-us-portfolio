@@ -51,7 +51,7 @@
 body {
   background: var(--black);
   color: var(--white);
-  font-family: "satoshi", sans-serif;
+  font-family: var(--font-satoshi), "satoshi", sans-serif;
   font-optical-sizing: auto;
 }
 
@@ -146,22 +146,22 @@ h1,
 h2,
 h3 {
   color: var(--white);
-  font-family: "satoshi", sans-serif;
+  font-family: var(--font-satoshi), "satoshi", sans-serif;
 }
 
 span,
 a {
-  font-family: "satoshi", sans-serif;
+  font-family: var(--font-satoshi), "satoshi", sans-serif;
 }
 
 p {
   color: var(--parawhite);
-  font-family: "manrope", sans-serif;
+  font-family: var(--font-manrope), "manrope", sans-serif;
   text-align: center;
 }
 
 .clash {
-  font-family: "clash", sans-serif;
+  font-family: var(--font-clash), "clash", sans-serif;
   font-weight: 900 !important;
 }
 
@@ -218,7 +218,7 @@ p {
 }
 
 .textGradient {
-  background: linear-gradient(135deg, #00a8cc, #0077be, #004d7a);
+  background: linear-gradient(135deg, #00a8cc, #0077be, rgb(0, 77, 122));
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;

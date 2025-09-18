@@ -1,0 +1,74 @@
+.container {
+  background: linear-gradient(135deg, #030303 0%, #020204 50%, #03050a 100%);
+  display: flex;
+  gap: 2rem;
+  min-height: 80vh;
+  align-items: center;
+
+  .statNumbers {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 4rem;
+    gap: 3rem;
+    flex: 1;
+
+    .statsGrid {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      margin-bottom: 2rem;
+    }
+
+    h3 {
+      font-size: 3rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    p {
+      color: var(--parawhite);
+      z-index: 99;
+      margin: 0.5rem 0;
+      text-align: center;
+    }
+  }
+
+  .imgContainter {
+    padding: 5rem;
+    flex: 1;
+
+    img {
+      width: 100%;
+      max-width: 50vw;
+      height: auto;
+      border-radius: 10px;
+    }
+  }
+}
+
+// Responsive Design
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+    min-height: auto;
+
+    .statNumbers {
+      padding: 2rem;
+      gap: 2rem;
+
+      h3 {
+        font-size: 2rem;
+      }
+    }
+
+    .imgContainter {
+      padding: 2rem;
+
+      img {
+        max-width: 90vw;
+      }
+    }
+  }
+}
