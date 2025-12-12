@@ -1,12 +1,12 @@
-import React from 'react';
+import React from "react";
 import {
   IconBrandFacebook,
   IconBrandLinkedin,
   IconBrandTwitter,
   IconMail,
   IconPhone,
-  IconMapPin
-} from '@tabler/icons-react';
+  IconMapPin,
+} from "@tabler/icons-react";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -17,14 +17,14 @@ const Footer = () => {
     "AI Integration",
     "Cybersecurity",
     "Cloud Infrastructure",
-    "Industry Expertise"
+    "Industry Expertise",
   ];
 
   const quickLinks = [
     { name: "About Us", href: "#about" },
     { name: "Services", href: "#services" },
     { name: "Contact", href: "#contact" },
-    { name: "Careers", href: "#careers" }
+    { name: "Careers", href: "#careers" },
   ];
 
   const socialLinks = [
@@ -32,24 +32,27 @@ const Footer = () => {
       name: "Facebook",
       icon: <IconBrandFacebook className="w-5 h-5" />,
       href: "https://facebook.com",
-      color: "hover:text-blue-500"
+      color: "hover:text-blue-500",
     },
     {
       name: "LinkedIn",
       icon: <IconBrandLinkedin className="w-5 h-5" />,
       href: "https://linkedin.com",
-      color: "hover:text-blue-600"
+      color: "hover:text-blue-600",
     },
     {
       name: "Twitter",
       icon: <IconBrandTwitter className="w-5 h-5" />,
       href: "https://twitter.com",
-      color: "hover:text-sky-400"
-    }
+      color: "hover:text-sky-400",
+    },
   ];
 
   return (
-    <footer className="relative overflow-hidden" style={{ background: 'var(--black)' }}>
+    <footer
+      className="relative overflow-hidden"
+      style={{ background: "var(--black)" }}
+    >
       {/* Animated background elements */}
       <div className="absolute inset-0 opacity-5">
         <div className="absolute top-10 left-10 w-32 h-32 bg-blue-500 rounded-full blur-3xl animate-pulse"></div>
@@ -62,7 +65,6 @@ const Footer = () => {
 
       <div className="container mx-auto px-4 py-16 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-
           {/* Company Info */}
           <div className="lg:col-span-1">
             <div className="mb-8">
@@ -70,7 +72,9 @@ const Footer = () => {
                 <div className="w-10 h-10 bg-gradient-to-br from-[rgba(31,83,198,1)] to-[rgba(0,212,255,1)] rounded-xl flex items-center justify-center">
                   <span className="text-white font-bold text-lg">F</span>
                 </div>
-                <h3 className="text-2xl font-bold text-white font-clash">First Us</h3>
+                <h3 className="text-2xl font-bold text-white font-clash">
+                  First Us
+                </h3>
               </div>
             </div>
 
@@ -92,7 +96,9 @@ const Footer = () => {
                 <div className="p-2 rounded-lg bg-white/5 group-hover:bg-white/10 transition-all duration-300">
                   <IconMapPin className="w-4 h-4" />
                 </div>
-                <span className="text-sm white">Manhattan, New York, NY 10001</span>
+                <span className="text-sm white">
+                  2300 Valley View In Suite#440, Irving TX 75062
+                </span>
               </div>
             </div>
           </div>
@@ -194,10 +200,16 @@ const Footer = () => {
               <div className="hidden md:block w-px h-4 bg-white/20"></div>
             </div>
             <div className="flex gap-8">
-              <a href="#" className="text-white/50 hover:text-white/80 transition-all duration-300 text-sm hover:underline underline-offset-4">
+              <a
+                href="#"
+                className="text-white/50 hover:text-white/80 transition-all duration-300 text-sm hover:underline underline-offset-4"
+              >
                 Privacy Policy
               </a>
-              <a href="#" className="text-white/50 hover:text-white/80 transition-all duration-300 text-sm hover:underline underline-offset-4">
+              <a
+                href="#"
+                className="text-white/50 hover:text-white/80 transition-all duration-300 text-sm hover:underline underline-offset-4"
+              >
                 Terms of Service
               </a>
             </div>
